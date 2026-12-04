@@ -87,7 +87,7 @@ fun AlbumDataView(
                                 fontWeight=FontWeight.Bold,
                             )
                             //todo: remove
-                            IconButton(onClick={navigator.navigate(AlbumAddViewDestination)}) {
+                           /* IconButton(onClick={navigator.navigate(AlbumAddViewDestination)}) {
                                 Icon(Icons.Default.Edit,contentDescription=null)
                             }
                             IconButton(onClick={navigator.navigate(ArtistAddViewDestination)}) {
@@ -101,7 +101,7 @@ fun AlbumDataView(
                             }
                             IconButton(onClick={navigator.navigate(BandMembersAddViewDestination(1032))}) {
                                 Icon(Icons.Default.Edit,contentDescription=null)
-                            }
+                            }*/
                         }
                         Row(
                             modifier=Modifier.fillMaxWidth(),
