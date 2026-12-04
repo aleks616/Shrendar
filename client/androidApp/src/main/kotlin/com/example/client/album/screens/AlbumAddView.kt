@@ -24,7 +24,7 @@ import com.example.client.band.BandAlbumAddDto
 import com.example.client.common.BandPicker
 import com.example.client.common.CalendarDateField
 import com.example.client.common.ImageField
-import com.example.client.common.distantPast
+import com.example.client.common.defaultMinDate
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
@@ -45,13 +45,13 @@ fun AlbumAddView(
     var title by remember {mutableStateOf("")}
     var releaseDate by remember {mutableStateOf<LocalDate?>(null)}
     var albumType by remember {mutableStateOf<String?>(null)}
-    var importance by remember {mutableStateOf(0)}
+    var importance by remember {mutableIntStateOf(0)}
     var genreId by remember {mutableStateOf<Int?>(null)}
     var description by remember {mutableStateOf("")}
     var imageUrl by remember {mutableStateOf("")}
     var resultText by remember {mutableStateOf("")}
 
-    val minReleaseDate=selectedBand?.formedYear?.let {year->LocalDate.of(year,1,1)}?:distantPast
+    val minReleaseDate=selectedBand?.formedYear?.let {year->LocalDate.of(year,1,1)}?:defaultMinDate
     val maxReleaseDate=LocalDate.now().plusYears(1)
     val isValid=selectedBand!=null&&title.isNotEmpty()&&releaseDate!=null&&albumType!=null&&genreId!=null
 

@@ -1,4 +1,4 @@
-package com.example.client.artist
+package com.example.client.artist.screens
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -14,6 +14,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.client.*
+import com.example.client.artist.ArtistClient
+import com.example.client.artist.ArtistWikiDto
 import com.example.client.common.LoadImage
 import com.example.client.common.Table
 import com.example.client.common.TranslatedDescription

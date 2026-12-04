@@ -1,7 +1,9 @@
 package com.example.client.band.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -75,11 +77,14 @@ fun ArtistPicker(
                         }?:artist.name?:"",
                         modifier=Modifier
                             .weight(1f)
-                            .clickable {
-                                onSelectedArtistChange(artist)
-                                searchText=artist.name?:""
-                                results=emptyList()
-                            }
+                            .clickable(
+                                interactionSource=remember {MutableInteractionSource()},indication=LocalIndication.current,
+                                onClick={
+                                    onSelectedArtistChange(artist)
+                                    searchText=artist.name?:""
+                                    results=emptyList()
+                                }
+                            )
                     )
                     Button(onClick={navigator.navigate(ArtistDataViewDestination(artist.id))}) {
                         Text(text="↗")

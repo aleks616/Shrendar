@@ -21,7 +21,7 @@ import com.example.client.artist.components.GenderPicker
 import com.example.client.common.CalendarDateField
 import com.example.client.common.CountryPicker
 import com.example.client.common.ImageField
-import com.example.client.common.distantPast
+import com.example.client.common.defaultMinDate
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
@@ -49,7 +49,7 @@ fun ArtistAddView(
     var resultText by remember {mutableStateOf("")}
 
     val maxBirthDate=LocalDate.now().minusYears(10)
-    val minDeathDate=birthdate?.plusYears(10)?:distantPast
+    val minDeathDate=birthdate?.plusYears(10)?:defaultMinDate
     val isValid=name.isNotEmpty()&&birthdate!=null&&(!isDead||deathdate!=null)
 
     fun submit() {
@@ -111,7 +111,7 @@ fun ArtistAddView(
 
                 CalendarDateField(
                     label=stringResource(LocalText().getStringResource("birthdate")),
-                    minDate=distantPast,
+                    minDate=defaultMinDate,
                     maxDate=maxBirthDate,
                     isDisabled=false,
                     fieldError=null,

@@ -1,7 +1,9 @@
 package com.example.client.common
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -75,11 +77,14 @@ fun BandPicker(
                         }?:band.name?:"",
                         modifier=Modifier
                             .weight(1f)
-                            .clickable {
-                                onSelectedBandChange(band)
-                                searchText=band.name?:""
-                                results=emptyList()
-                            }
+                            .clickable(
+                                interactionSource=remember {MutableInteractionSource()},indication=LocalIndication.current,
+                                onClick={
+                                    onSelectedBandChange(band)
+                                    searchText=band.name?:""
+                                    results=emptyList()
+                                }
+                            )
                     )
                     Button(onClick={navigator.navigate(BandDataViewDestination(band.id))}) {
                         Text(text="↗")

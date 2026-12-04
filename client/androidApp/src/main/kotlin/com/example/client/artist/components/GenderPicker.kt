@@ -1,7 +1,9 @@
 package com.example.client.artist.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -27,7 +29,7 @@ fun GenderPicker(
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(10.dp))
                     .background(MaterialTheme.colorScheme.onSurface.copy(alpha=0.15f))
-                    .clickable {expanded=true}
+                    .clickable(interactionSource=remember {MutableInteractionSource()},indication=LocalIndication.current,onClick={expanded=true})
                     .padding(12.dp)
             ) {
                 Text(

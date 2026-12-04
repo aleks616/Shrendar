@@ -1,7 +1,9 @@
 package com.example.client.common
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -21,8 +23,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 
-val distantPast:LocalDate=LocalDate.of(1900,1,1)
-val distantFuture:LocalDate=LocalDate.of(2100,12,31)
+val defaultMinDate:LocalDate=LocalDate.of(1900,1,1)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -46,10 +47,14 @@ fun CalendarDateField(
                 .alpha(if(isDisabled) 0.4f else 1f)
                 .clip(RoundedCornerShape(10.dp))
                 .background(MaterialTheme.colorScheme.onSurface.copy(alpha=0.15f))
-                .clickable(enabled=!isDisabled) {
-                    pickedDate=date?:LocalDate.now().coerceIn(minDate,maxDate)
-                    modalOpen=true
-                }
+                .clickable(
+                    interactionSource=remember {MutableInteractionSource()},indication=LocalIndication.current,
+                    enabled=!isDisabled,
+                    onClick={
+                        pickedDate=date?:LocalDate.now().coerceIn(minDate,maxDate)
+                        modalOpen=true
+                    }
+                )
                 .padding(12.dp)
         ) {
             Text(
@@ -72,12 +77,12 @@ fun CalendarDateField(
             confirmButton={
                 TextButton(
                     onClick={
-                        datePickerState.selectedDateMillis?.let {millis->
-                            onDateChange(
-                                Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC).toLocalDate().coerceIn(minDate,maxDate)
-                            )
-                        }
-                        modalOpen=false
+                            datePickerState.selectedDateMillis?.let {millis->
+                                onDateChange(
+                                    Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC).toLocalDate().coerceIn(minDate,maxDate)
+                                )
+                            }
+                            modalOpen=false
                     }
                 ) {
                     Text(text=stringResource(LocalText().getStringResource("done")))

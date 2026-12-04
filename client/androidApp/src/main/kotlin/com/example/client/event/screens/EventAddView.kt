@@ -18,7 +18,7 @@ import com.example.client.LocalText
 import com.example.client.band.BandAlbumAddDto
 import com.example.client.common.BandPicker
 import com.example.client.common.CalendarDateField
-import com.example.client.common.distantPast
+import com.example.client.common.defaultMinDate
 import com.example.client.event.EventAddDto
 import com.example.client.event.EventClient
 import com.ramcosta.composedestinations.annotation.Destination
@@ -43,7 +43,7 @@ fun EventAddView(
     var description by remember {mutableStateOf("")}
     var resultText by remember {mutableStateOf("")}
 
-    val minDate=selectedBand?.formedYear?.let {formedYear->LocalDate.of(formedYear,1,1)}?:distantPast
+    val minDate=selectedBand?.formedYear?.let {formedYear->LocalDate.of(formedYear,1,1)}?:defaultMinDate
     val maxDate=LocalDate.now().plusYears(1)
     val isValid=selectedBand!=null&&date!=null&&name.isNotEmpty()&&description.isNotEmpty()
 

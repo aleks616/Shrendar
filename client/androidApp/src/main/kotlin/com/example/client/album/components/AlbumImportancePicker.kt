@@ -1,7 +1,9 @@
 package com.example.client.album.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -33,7 +35,7 @@ fun AlbumImportancePicker(
                     .alpha(if(enabled) 1f else 0.4f)
                     .clip(RoundedCornerShape(10.dp))
                     .background(MaterialTheme.colorScheme.onSurface.copy(alpha=0.15f))
-                    .clickable(enabled=enabled) {expanded=true}
+                    .clickable(interactionSource=remember {MutableInteractionSource()},indication=LocalIndication.current,enabled=enabled,onClick={expanded=true})
                     .padding(12.dp)
             ) {
                 Text(text="$importance")
