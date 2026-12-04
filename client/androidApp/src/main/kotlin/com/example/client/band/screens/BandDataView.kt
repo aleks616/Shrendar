@@ -1,4 +1,4 @@
-package com.example.client.band
+package com.example.client.band.screens
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -22,6 +22,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.client.*
+import com.example.client.band.BandClient
+import com.example.client.band.BandWikiDto
 import com.example.client.common.LoadImage
 import com.example.client.common.Table
 import com.example.client.common.Tabs

@@ -3,6 +3,8 @@ package com.example.client.album.screens
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -17,12 +19,17 @@ import com.example.client.common.LoadImage
 import com.example.client.common.TranslatedDescription
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
+import com.ramcosta.composedestinations.generated.destinations.AlbumAddViewDestination
+import com.ramcosta.composedestinations.generated.destinations.ArtistAddViewDestination
+import com.ramcosta.composedestinations.generated.destinations.BandAddViewDestination
 import com.ramcosta.composedestinations.generated.destinations.BandDataViewDestination
+import com.ramcosta.composedestinations.generated.destinations.BandMembersAddViewDestination
+import com.ramcosta.composedestinations.generated.destinations.EventAddViewDestination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import dev.icerock.moko.resources.compose.stringResource
 import kotlin.js.ExperimentalJsExport
 
-@OptIn(ExperimentalJsExport::class,ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalJsExport::class)
 @Destination<RootGraph>
 @Composable
 fun AlbumDataView(
@@ -72,11 +79,30 @@ fun AlbumDataView(
                             .padding(start=12.dp,end=12.dp,top=16.dp,bottom=8.dp),
                         verticalArrangement=Arrangement.spacedBy(16.dp),
                     ) {
-                        Text(
-                            text=albumData.albumName.orEmpty(),
-                            style=MaterialTheme.typography.headlineLarge,
-                            fontWeight=FontWeight.Bold,
-                        )
+                        Row(verticalAlignment=Alignment.CenterVertically) {
+                            Text(
+                                text=albumData.albumName.orEmpty(),
+                                modifier=Modifier.weight(1f,fill=false),
+                                style=MaterialTheme.typography.headlineLarge,
+                                fontWeight=FontWeight.Bold,
+                            )
+                            //todo: remove
+                           /* IconButton(onClick={navigator.navigate(AlbumAddViewDestination)}) {
+                                Icon(Icons.Default.Edit,contentDescription=null)
+                            }
+                            IconButton(onClick={navigator.navigate(ArtistAddViewDestination)}) {
+                                Icon(Icons.Default.Edit,contentDescription=null)
+                            }
+                            IconButton(onClick={navigator.navigate(BandAddViewDestination)}) {
+                                Icon(Icons.Default.Edit,contentDescription=null)
+                            }
+                            IconButton(onClick={navigator.navigate(EventAddViewDestination)}) {
+                                Icon(Icons.Default.Edit,contentDescription=null)
+                            }
+                            IconButton(onClick={navigator.navigate(BandMembersAddViewDestination(1032))}) {
+                                Icon(Icons.Default.Edit,contentDescription=null)
+                            }*/
+                        }
                         Row(
                             modifier=Modifier.fillMaxWidth(),
                             horizontalArrangement=Arrangement.spacedBy(16.dp),

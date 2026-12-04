@@ -4,7 +4,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.runComposeUiTest
-import com.example.client.artist.ArtistDataView
+import com.example.client.artist.screens.ArtistDataView
 import kotlin.test.Test
 
 @OptIn(ExperimentalTestApi::class)
