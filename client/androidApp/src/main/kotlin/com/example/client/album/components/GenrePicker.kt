@@ -1,5 +1,8 @@
 package com.example.client.album.components
 
+import kotlin.coroutines.coroutineContext
+import kotlinx.coroutines.ensureActive
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
@@ -43,10 +46,12 @@ fun GenrePicker(
     }
 
     LaunchedEffect(Unit) {
-        try {
-            genres=GenreClient.getAll().toList()
+        genres=try {
+            GenreClient.getAll().toList()
         }
         catch(_:Exception) {
+            coroutineContext.ensureActive()
+            emptyList()
         }
     }
 

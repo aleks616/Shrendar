@@ -1,10 +1,15 @@
 package com.example.client.common
 
+import kotlin.coroutines.coroutineContext
+import kotlinx.coroutines.ensureActive
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowForward
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
@@ -41,6 +46,7 @@ fun BandPicker(
                 results=BandClient.getBandDataForAlbumAdding(searchText)
             }
             catch(_:Exception) {
+                coroutineContext.ensureActive()
             }
         }
         else {
@@ -86,8 +92,8 @@ fun BandPicker(
                                 }
                             )
                     )
-                    Button(onClick={navigator.navigate(BandDataViewDestination(band.id))}) {
-                        Text(text="↗")
+                    IconButton(onClick={navigator.navigate(BandDataViewDestination(band.id))}) {
+                        Icon(imageVector=Icons.Default.ArrowForward,contentDescription=null)
                     }
                 }
             }

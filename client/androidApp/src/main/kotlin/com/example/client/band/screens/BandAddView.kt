@@ -1,5 +1,8 @@
 package com.example.client.band.screens
 
+import kotlin.coroutines.coroutineContext
+import kotlinx.coroutines.ensureActive
+
 import android.content.Context
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -47,7 +50,6 @@ fun BandAddView(
     var imageUrl by remember {mutableStateOf("")}
     var resultText by remember {mutableStateOf("")}
 
-    val formedYearPlaceholder="1920"
     val disbandedYearPlaceholder=formedYear?.toString()?:""
     val isValid=name.isNotEmpty()&&formedYear!=null&&countryId!=null&&(status!="disbanded"||disbandedYear!=null)
 
@@ -79,6 +81,7 @@ fun BandAddView(
                 )
             }
             catch(_:Exception) {
+                coroutineContext.ensureActive()
                 resultText="something_wrong"
             }
         }
@@ -119,7 +122,6 @@ fun BandAddView(
                     TextField(
                         value=formedYear?.toString()?:"",
                         onValueChange={value->formedYear=value.filter {it.isDigit()}.toIntOrNull()},
-                        placeholder={Text(formedYearPlaceholder)},
                         modifier=Modifier.fillMaxWidth(),
                         keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number)
                     )

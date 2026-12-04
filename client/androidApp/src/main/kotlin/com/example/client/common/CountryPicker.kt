@@ -1,14 +1,10 @@
 package com.example.client.common
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.LocalIndication
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.*
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Divider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -22,7 +18,10 @@ import androidx.compose.ui.unit.dp
 import com.example.client.LocalText
 import com.example.client.artist.ArtistClient
 import dev.icerock.moko.resources.compose.stringResource
+import kotlinx.coroutines.ensureActive
+import kotlin.js.ExperimentalJsExport
 
+@OptIn(ExperimentalJsExport::class)
 @Composable
 fun CountryPicker(
     label:String,
@@ -50,6 +49,7 @@ fun CountryPicker(
             countries=ArtistClient.getCountries().toList()
         }
         catch(_:Exception) {
+            coroutineContext.ensureActive()
         }
     }
 

@@ -1,5 +1,8 @@
 package com.example.client.album.screens
 
+import kotlin.coroutines.coroutineContext
+import kotlinx.coroutines.ensureActive
+
 import android.content.Context
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -75,6 +78,7 @@ fun AlbumAddView(
                 resultText=AlbumClient.addAlbum(album=album,token=token)
             }
             catch(_:Exception) {
+                coroutineContext.ensureActive()
                 resultText="something_wrong"
             }
         }

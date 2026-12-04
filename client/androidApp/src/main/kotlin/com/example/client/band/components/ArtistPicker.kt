@@ -1,10 +1,15 @@
 package com.example.client.band.components
 
+import kotlin.coroutines.coroutineContext
+import kotlinx.coroutines.ensureActive
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowForward
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
@@ -36,15 +41,17 @@ fun ArtistPicker(
         if(searchText==selectedArtist?.name) {
             return@LaunchedEffect
         }
-        if(searchText.length>=3) {
+        results=if(searchText.length>=3) {
             try {
-                results=ArtistClient.getArtistDataForMemberAdd(searchText)
+                ArtistClient.getArtistDataForMemberAdd(searchText)
             }
             catch(_:Exception) {
+                coroutineContext.ensureActive()
+                emptyList()
             }
         }
         else {
-            results=emptyList()
+            emptyList()
         }
     }
 
@@ -86,8 +93,8 @@ fun ArtistPicker(
                                 }
                             )
                     )
-                    Button(onClick={navigator.navigate(ArtistDataViewDestination(artist.id))}) {
-                        Text(text="↗")
+                    IconButton(onClick={navigator.navigate(ArtistDataViewDestination(artist.id))}) {
+                        Icon(imageVector=Icons.Default.ArrowForward,contentDescription=null)
                     }
                 }
             }

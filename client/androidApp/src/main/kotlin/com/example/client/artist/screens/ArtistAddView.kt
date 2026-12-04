@@ -1,5 +1,8 @@
 package com.example.client.artist.screens
 
+import kotlin.coroutines.coroutineContext
+import kotlinx.coroutines.ensureActive
+
 import android.content.Context
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -74,6 +77,7 @@ fun ArtistAddView(
                 )
             }
             catch(_:Exception) {
+                coroutineContext.ensureActive()
                 resultText="something_wrong"
             }
         }

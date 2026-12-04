@@ -1,5 +1,8 @@
 package com.example.client.band.screens
 
+import kotlin.coroutines.coroutineContext
+import kotlinx.coroutines.ensureActive
+
 import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -124,6 +127,7 @@ fun BandMembersAddView(
             band=BandClient.getBandWikiPageDataById(bandId,token)
         }
         catch(_:Exception) {
+            coroutineContext.ensureActive()
         }
     }
 
@@ -174,6 +178,7 @@ fun BandMembersAddView(
                 resultText=BandClient.addBandMembers(members=data,token=token)
             }
             catch(_:Exception) {
+                coroutineContext.ensureActive()
                 resultText="something_wrong"
             }
         }

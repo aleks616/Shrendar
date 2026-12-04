@@ -1,5 +1,8 @@
 package com.example.client.event.screens
 
+import kotlin.coroutines.coroutineContext
+import kotlinx.coroutines.ensureActive
+
 import android.content.Context
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -69,6 +72,7 @@ fun EventAddView(
                 )
             }
             catch(_:Exception) {
+                coroutineContext.ensureActive()
                 resultText="something_wrong"
             }
         }
