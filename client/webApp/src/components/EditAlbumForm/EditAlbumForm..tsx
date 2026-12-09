@@ -9,6 +9,7 @@ import {CalendarDateField} from "../CalendarDateField/CalendarDateField.tsx"
 import {BandPicker} from "../BandPicker/BandPicker.tsx"
 import {GenrePicker} from "../GenrePicker/GenrePicker.tsx"
 import {ImageField} from "../ImageField/ImageField.tsx"
+import {fieldBorder} from "../EditHelper/fieldBorder.tsx"
 
 type AlbumEdits={
     band?: { id: number,name?: Nullable<string>,formedYear?: Nullable<number> }
@@ -94,12 +95,6 @@ export function EditAlbumForm({strings}: { strings: Record<string,string> }){
     })
 
     const column=(values: AlbumEdits,isNew: boolean) => {
-        const fieldBorder="[&_input]:border [&_input]:border-(--field-border) "
-            +"[&_textarea]:border [&_textarea]:border-(--field-border) "
-            +"[&_button[aria-haspopup=listbox]]:border [&_button[aria-haspopup=listbox]]:border-(--field-border) "
-            +"[&_[role=group]:not(:has(input[role=combobox]))]:border [&_[role=group]:not(:has(input[role=combobox]))]:border-(--field-border) "
-            +"[&_img]:border [&_img]:border-(--field-border) "
-            +"[&_div.h-72]:border-(--field-border) "
         const field=(key: keyof AlbumEdits,children: React.ReactNode,buttonClass="mt-6") => (
             <div className={"flex flex-row items-start gap-4"+(isNew&&edits[key]===undefined?" invisible":"")}>
                 <div className={"flex flex-col gap-1 w-full "+fieldBorder+(isNew?"[--field-border:var(--color-success)]":"[--field-border:transparent]")}>

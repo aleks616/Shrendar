@@ -1,0 +1,6 @@
+export const fieldBorder="[&_input]:border [&_input]:border-(--field-border) "
+    +"[&_textarea]:border [&_textarea]:border-(--field-border) "
+    +"[&_button[aria-haspopup=listbox]]:border [&_button[aria-haspopup=listbox]]:border-(--field-border) "
+    +"[&_[role=group]:not(:has(input[role=combobox]))]:border [&_[role=group]:not(:has(input[role=combobox]))]:border-(--field-border) "
+    +"[&_img]:border [&_img]:border-(--field-border) "
+    +"[&_div.h-72]:border-(--field-border) "
