@@ -4,7 +4,7 @@ import {Navigate,useParams} from "react-router-dom"
 import {Heading,Link,Skeleton,ToggleButton} from "@heroui/react"
 import {toggleArtistFavorite} from "../../helpers/toggleFavorite.tsx"
 import {StarIcon} from "@heroicons/react/24/solid"
-import {StarIcon as StarIconOutline} from "@heroicons/react/24/outline"
+import {PencilIcon,StarIcon as StarIconOutline} from "@heroicons/react/24/outline"
 import {isMobile} from "react-device-detect"
 import {TranslatedDescription} from "../TranslatedDescription/TranslatedDescription.tsx"
 import {DataTable} from "../DataTable/DataTable.tsx"
@@ -93,8 +93,9 @@ export function ArtistData({strings}: { strings: Record<string,string> }){
     const loggedIn=localStorage.getItem("token")!=null
     return (
         <div className={"flex flex-col gap-4 w-5xl mx-3"}>
-            <header className={"flex gap-2"}> {/*header*/}
+            <header className={"flex gap-4 items-center"}> {/*header*/}
                 <Heading level={1}>{artist.name}</Heading>
+                <Link href={`/artist/${artistIdParam}/edit`}><PencilIcon className="h-5 w-5"/></Link>
                 <ToggleButton
                     isDisabled={!loggedIn}
                     variant={"ghost"}
