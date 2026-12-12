@@ -62,7 +62,13 @@ struct GenrePicker: View {
 		.task {
 			if let result = try? await GenreClient().getAll() {
 				genres = (0..<result.size).map { result.get(index: $0)! }
+				if searchText.isEmpty {
+					searchText = selectedGenreName ?? ""
+				}
 			}
+		}
+		.onChange(of: genreId) { _, _ in
+			searchText = selectedGenreName ?? ""
 		}
 	}
 }
