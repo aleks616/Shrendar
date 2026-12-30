@@ -2,13 +2,15 @@ import {Collection,ComboBox,Description,Input,Label,Link,ListBox} from "@heroui/
 import {useAsyncList} from "@react-stately/data"
 import {BandAlbumAddDto,BandClient} from "sharedLogic"
 
-export function BandPicker({bandId,onChange,strings}: {
+export function BandPicker({bandId,onChange,strings,value}: {
     bandId: number | null
     onChange: (band: BandAlbumAddDto) => void
     strings: Record<string,string>
+    value?: string
 }){
     const translate=(key: string) => strings[key]??key
     const bandList=useAsyncList<BandAlbumAddDto>({
+        initialFilterText: value,
         async load({filterText}){
             if(filterText!=null){
                 if(filterText.length<2){

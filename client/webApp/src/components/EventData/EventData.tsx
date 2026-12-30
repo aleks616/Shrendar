@@ -3,6 +3,7 @@ import {EventClient,EventWikiDto} from "sharedLogic"
 import {Navigate,useParams} from "react-router-dom"
 import {Heading,Link,Skeleton} from "@heroui/react"
 import {TranslatedDescription} from "../TranslatedDescription/TranslatedDescription.tsx"
+import {PencilIcon} from "@heroicons/react/24/outline"
 
 export function EventData({strings}: { strings: Record<string,string> }){
     const [event,setEvent]=useState<EventWikiDto | null>(new EventWikiDto())
@@ -54,8 +55,9 @@ export function EventData({strings}: { strings: Record<string,string> }){
 
     return (
         <div className={"flex flex-col gap-4 w-5xl mx-3"}>
-            <header className={"flex gap-2"}>
+            <header className={"flex gap-4 items-center"}>
                 <Heading level={1}>{event.name}</Heading>
+                <Link href={`/event/${event.id}/edit`}><PencilIcon className="h-5 w-5"/></Link>
             </header>
             <main className={"w-full min-h-32 gap-4"}>
                     <section className={"min-h-24"}>

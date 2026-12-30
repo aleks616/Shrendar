@@ -17,6 +17,7 @@ import {AddArtist} from "./pages/AddArtist"
 import {AddEvent} from "./pages/AddEvent"
 import {AddBand} from "./pages/AddBand"
 import {AddBandMembers} from "./pages/AddBandMembers"
+import {EditAlbum} from "./pages/EditAlbum";
 
 const routes=[
     {path:'/',element:<Home/>},
@@ -32,6 +33,7 @@ const routes=[
     {path:'/artist-add',element:<AddArtist/>},
     {path:'/album/:album',element:<AlbumWikiPage/>},
     {path:'/album-add',element:<AddAlbum/>},
+    {path:'/album/:id/edit',element:<EditAlbum/>},
     {path:'/event/:event',element:<EventWikiPage/>},
     {path:'/event-add',element:<AddEvent/>},
     {path:'/search/:query',element:<SearchResultsPage/>},

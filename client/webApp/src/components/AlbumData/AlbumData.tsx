@@ -5,6 +5,7 @@ import {Heading,Link,Skeleton} from "@heroui/react"
 import {isMobile} from "react-device-detect"
 import {TranslatedDescription} from "../TranslatedDescription/TranslatedDescription.tsx"
 import {ImageWithFallback} from "../ImageWithFallback/ImageWithFallback.tsx"
+import {PencilIcon} from "@heroicons/react/24/outline";
 
 export function AlbumData({strings}: { strings: Record<string,string> }){
     const [album,setAlbum]=useState<AlbumWikiDto | null>(new AlbumWikiDto())
@@ -75,8 +76,9 @@ export function AlbumData({strings}: { strings: Record<string,string> }){
 
     return (
         <div className={"flex flex-col gap-4 w-5xl mx-3"}>
-            <header className={"flex gap-2"}>
+            <header className={"flex gap-4 items-center"}>
                 <Heading level={1}>{album.albumName}</Heading>
+                <Link href={`/album/${album.id}/edit`}><PencilIcon className="h-5 w-5"/></Link>
             </header>
             <main className={"flex w-full min-h-32 gap-6"}>
                 <div className={"flex flex-col"+(!isMobile?" w-9/12":"")}>

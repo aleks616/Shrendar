@@ -2,7 +2,7 @@ import React,{useEffect,useState} from 'react'
 import {AlbumDto,BandClient,BandsMembersWikiDto,BandWikiDto} from "sharedLogic"
 import {Navigate,useParams} from "react-router-dom"
 import {Button,Heading,Link,Skeleton,Tabs,ToggleButton,Tooltip} from "@heroui/react"
-import {InformationCircleIcon,StarIcon as StarIconOutline} from "@heroicons/react/24/outline"
+import {InformationCircleIcon,PencilIcon,StarIcon as StarIconOutline} from "@heroicons/react/24/outline"
 import {isMobile} from "react-device-detect"
 import {TranslatedDescription} from "../TranslatedDescription/TranslatedDescription.tsx"
 import {DataTable} from "../DataTable/DataTable.tsx"
@@ -122,8 +122,9 @@ export function BandData({strings}: { strings: Record<string,string> }){
     const loggedIn=localStorage.getItem("token")!=null
     return (
         <div className={"flex flex-col gap-4 w-5xl mx-3"}>
-            <header className={"flex gap-2"}> {/*header*/}
+            <header className={"flex gap-4 items-center"}> {/*header*/}
                 <Heading level={1}>{band.name}</Heading>
+                <Link href={`/band/${bandIdParam}/edit`}><PencilIcon className="h-5 w-5"/></Link>
                 <ToggleButton
                     isDisabled={!loggedIn}
                     variant={"ghost"}

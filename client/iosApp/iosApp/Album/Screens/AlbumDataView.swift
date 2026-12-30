@@ -43,10 +43,11 @@ struct AlbumDataView: View {
 							HStack{
 								Text(album.albumName ?? "")
 									.font(.largeTitle.bold())
+								
+								NavigationLink(destination: AlbumEditView(albumId: albumId)){
+									Image(systemName: "pencil")
+								}
 								//todo: remove
-//								NavigationLink(destination: AlbumAddView()){
-//									Image(systemName: "pencil")
-//								}
 //								NavigationLink(destination: ArtistAddView()){
 //									Image(systemName: "pencil")
 //								}

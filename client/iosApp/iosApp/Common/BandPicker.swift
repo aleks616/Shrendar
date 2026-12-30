@@ -79,5 +79,10 @@ struct BandPicker: View {
 			Text(localize(key: "enter_2_plus_characters"))
 				.font(.system(size: 16.0))
 				.foregroundStyle(.secondary)
-		}}
+		}
+		.onChange(of: selectedBand?.id, initial: true) { _, _ in
+			searchText = selectedBand?.name ?? ""
+			results = []
+		}
+	}
 }
