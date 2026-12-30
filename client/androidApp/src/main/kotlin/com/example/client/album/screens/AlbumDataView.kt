@@ -19,12 +19,8 @@ import com.example.client.common.LoadImage
 import com.example.client.common.TranslatedDescription
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
-import com.ramcosta.composedestinations.generated.destinations.AlbumAddViewDestination
-import com.ramcosta.composedestinations.generated.destinations.ArtistAddViewDestination
-import com.ramcosta.composedestinations.generated.destinations.BandAddViewDestination
+import com.ramcosta.composedestinations.generated.destinations.AlbumEditViewDestination
 import com.ramcosta.composedestinations.generated.destinations.BandDataViewDestination
-import com.ramcosta.composedestinations.generated.destinations.BandMembersAddViewDestination
-import com.ramcosta.composedestinations.generated.destinations.EventAddViewDestination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import dev.icerock.moko.resources.compose.stringResource
 import kotlin.js.ExperimentalJsExport
@@ -86,6 +82,9 @@ fun AlbumDataView(
                                 style=MaterialTheme.typography.headlineLarge,
                                 fontWeight=FontWeight.Bold,
                             )
+                            IconButton(onClick={navigator.navigate(AlbumEditViewDestination(albumId))}) {
+                                Icon(Icons.Default.Edit,contentDescription=null)
+                            }
                             //todo: remove
                            /* IconButton(onClick={navigator.navigate(AlbumAddViewDestination)}) {
                                 Icon(Icons.Default.Edit,contentDescription=null)
